@@ -347,5 +347,23 @@ writeLines(c("\\begin{tabular}{llrrr}", "\\hline",
                      prof$P_pos, prof$E_art, prof$E_art_nb),
              "\\hline", "\\end{tabular}"), "tables/tab_profiles.tex")
 
+## ---------------------------------------------------------------
+## 7. Additional numbers quoted in the text of the article
+## ---------------------------------------------------------------
+cat("\n==== NUMBERS QUOTED IN THE TEXT ====\n")
+cat("variance / mean of art:", var(d$art) / mean(d$art), "\n")
+cat("Poisson with the sample mean: P(Y=0) =", dpois(0, mean(d$art)),
+    " expected zeros =", n * dpois(0, mean(d$art)),
+    " P(Y>=6) =", ppois(5, mean(d$art), lower.tail = FALSE), "\n")
+cat("NB with theta =", m_nb$theta, "and the sample mean: P(Y=0) =",
+    dnbinom(0, size = m_nb$theta, mu = mean(d$art)),
+    " P(Y>=6) =", pnbinom(5, size = m_nb$theta, mu = mean(d$art), lower.tail = FALSE), "\n")
+cat("kid5 table:\n"); print(table(d$kid5))
+cat("share with at least one child under 6:", mean(d$kid5 > 0), "\n")
+cat("gender table:\n"); print(table(d$fem))
+cat("marital status table:\n"); print(table(d$mar))
+cat("mentor articles (median, mean, max):", median(d$ment), mean(d$ment), max(d$ment), "\n")
+cat("range of PhD prestige:", range(d$phd), "\n")
+
 writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
 cat("\nDONE\n")

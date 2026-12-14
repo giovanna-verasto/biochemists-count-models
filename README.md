@@ -8,7 +8,6 @@ binomial, zero-inflated and hurdle regression models.
 
 - `analysis.R`: full analysis (exploratory analysis, model fitting, model comparison, diagnostics,
   figures and LaTeX tables). Running it prints all numerical results to the console.
-- `data/bioChemists.csv`: copy of the data set (also available as `pscl::bioChemists`).
 - `sessionInfo.txt`: R and package versions used.
 
 ## How to run
